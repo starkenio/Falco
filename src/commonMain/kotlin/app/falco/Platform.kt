@@ -1,9 +1,10 @@
 package app.falco
 
-import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.painter.Painter
-import androidx.compose.ui.unit.Density
+import androidx.compose.runtime.staticCompositionLocalOf
+
 import app.falco.model.Task
 
 /** Everything the original app did through Electron (`utils/electron`). */
@@ -25,4 +26,6 @@ interface Platform {
     fun changelog(): String
 }
 
-val LocalPlatform = staticCompositionLocalOf<Platform> { error("Platform not provided") }
+val LocalPlatform = staticCompositionLocalOf<Platform> { 
+    error("Platform not provided") 
+}
