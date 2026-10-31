@@ -43,7 +43,7 @@ compose.desktop {
         mainClass = "app.falco.MainKt"
 
         nativeDistributions {
-            targetFormats(TargetFormat.Msi, TargetFormat.Exe, TargetFormat.Deb, TargetFormat.Rpm)
+            targetFormats(TargetFormat.Msi, TargetFormat.Exe, TargetFormat.Deb, TargetFormat.Rpm, TargetFormat.Dmg)
             packageName = "Falco"
             packageVersion = "1.0.0"
             description = "Menu/tray app that helps you focus on a single task"

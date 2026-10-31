@@ -15,6 +15,17 @@ Requires JDK 17+ and a Gradle that can run the wrapper (open the folder in Intel
 ./gradlew packageDistributionForCurrentOS   # .msi/.exe on Windows, .deb/.rpm on Linux
 ```
 
+GitHub Actions runs `desktopTest` on Linux, Windows, and macOS for each push and pull request. After all three test runs pass, it builds the Windows `.exe` and `.msi`, Linux `.deb` and `.rpm`, and macOS `.dmg` installers. Download them from the workflow run's **Artifacts** section.
+
+To publish a GitHub Release with all five installers attached, push a version tag such as `v1.0.0` after setting the matching version in `build.gradle.kts`:
+
+```
+git tag v1.0.0
+git push origin v1.0.0
+```
+
+The release is published automatically only after the Linux, Windows, and macOS tests and all three packaging jobs succeed. The macOS `.dmg` is not signed or notarized, so macOS may show a security warning when opening it.
+
 ## Mapping from the original
 
 | Original (React/Electron)                    | Port                                                          |

@@ -26,6 +26,7 @@ class ReducerTest {
         s.dispatch(NewTodo()); s.dispatch(NewTodo()); s.dispatch(NewTodo())
         val (a, b, c) = s.task.todos
         s.dispatch(UpdateTodoIdent(b.id, 1))
+        s.dispatch(UpdateTodoIdent(c.id, 1))
         s.dispatch(ToggleTodo(a.id))
         assertEquals(listOf(true, true, true), s.task.todos.map { it.isCompleted }.let { listOf(it[0], it[1], it[2]) })
         s.dispatch(ToggleTodo(a.id))
