@@ -1,4 +1,8 @@
-# Falco – Kotlin / Compose Multiplatform
+# Falco 
+
+## Tech stack
+* Kotlin 
+* Compose Multiplatform
 
 Project by Ivan Ivanov and Starken.
 

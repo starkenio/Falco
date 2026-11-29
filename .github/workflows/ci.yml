@@ -22,7 +22,6 @@ jobs:
         os:
           - ubuntu-latest
           - windows-latest
-          - macos-latest
 
     steps:
       - name: Check out repository
@@ -38,7 +37,7 @@ jobs:
         if: runner.os == 'Windows'
         run: .\gradlew.bat desktopTest
 
-      - name: Run desktop tests (Linux and macOS)
+      - name: Run desktop tests (Linux)
         if: runner.os != 'Windows'
         run: bash ./gradlew desktopTest
 
@@ -77,10 +76,6 @@ jobs:
       - name: Build Linux packages
         if: runner.os == 'Linux'
         run: bash ./gradlew packageDeb packageRpm
-
-      - name: Build macOS disk image
-        if: runner.os == 'macOS'
-        run: bash ./gradlew packageDmg
 
       - name: Upload installers
         uses: actions/upload-artifact@v4
