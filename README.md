@@ -1,13 +1,9 @@
 # Falco 
 
 ## Tech stack
+
 * Kotlin 
 * Compose Multiplatform
-
-Project by Ivan Ivanov and Starken.
-
-Port of [RStankov/FocusedTask](https://github.com/RStankov/FocusedTask) (Electron + React + Redux)
-to Kotlin + Compose Multiplatform (Desktop). Targets: **Windows** and **Linux** (macOS also works).
 
 ## Run / build
 
