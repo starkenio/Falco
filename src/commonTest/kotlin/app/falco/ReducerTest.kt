@@ -1,6 +1,8 @@
 package app.falco
 
-import app.falco.model.*
+import app.falco.application.store.AppStore
+import app.falco.domain.action.*
+import app.falco.domain.model.*
 import app.falco.util.exportTask
 import app.falco.util.importTask
 import kotlin.test.Test
@@ -9,21 +11,21 @@ import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
 
 class ReducerTest {
-    private fun store() = AppStore(AppState())
+    private fun store() = AppStore()
     private val AppStore.task get() = state.value.tasks.selectedTask
 
     @Test fun newTodoInsertsAfterAndKeepsIdent() {
         val s = store()
-        s.dispatch(NewTodo())
+        s.newTodo()
         val first = s.task.todos.single()
         s.dispatch(UpdateTodoIdent(first.id, 1))
-        s.dispatch(NewTodo(after = s.task.todos.first()))
+        s.newTodo(after = s.task.todos.first())
         assertEquals(listOf(1, 1), s.task.todos.map { it.ident })
     }
 
     @Test fun completingParentCompletesChildren() {
         val s = store()
-        s.dispatch(NewTodo()); s.dispatch(NewTodo()); s.dispatch(NewTodo())
+        s.newTodo(); s.newTodo(); s.newTodo()
         val (a, b, c) = s.task.todos
         s.dispatch(UpdateTodoIdent(b.id, 1))
         s.dispatch(UpdateTodoIdent(c.id, 1))
@@ -36,14 +38,14 @@ class ReducerTest {
 
     @Test fun emptyTextRemovesTodo() {
         val s = store()
-        s.dispatch(NewTodo())
+        s.newTodo()
         s.dispatch(UpdateTodoText(s.task.todos.single().id, ""))
         assertTrue(s.task.todos.isEmpty())
     }
 
     @Test fun moveTodo() {
         val s = store()
-        repeat(3) { s.dispatch(NewTodo()) }
+        repeat(3) { s.newTodo() }
         val ids = s.task.todos.map { it.id }
         s.dispatch(MoveTodo(ids[0], 1))
         assertEquals(listOf(ids[1], ids[0], ids[2]), s.task.todos.map { it.id })
@@ -53,15 +55,15 @@ class ReducerTest {
 
     @Test fun pasteSplitsLinesAndStripsBullets() {
         val s = store()
-        s.dispatch(NewTodo())
+        s.newTodo()
         val id = s.task.todos.single().id
-        s.dispatch(PasteTodos(id, "- one\n* two\n- [ ] three\n\n"))
+        s.pasteTodos(id, "- one\n* two\n- [ ] three\n\n")
         assertEquals(listOf("one", "two", "three"), s.task.todos.map { it.text })
     }
 
     @Test fun undoRedoAndTypingMerge() {
         val s = store()
-        s.dispatch(NewTodo())
+        s.newTodo()
         s.dispatch(UpdateTodoText(s.task.todos.single().id, "hello")) // merged with NewTodo
         s.dispatch(Undo)
         assertTrue(s.task.todos.isEmpty())
@@ -71,7 +73,7 @@ class ReducerTest {
 
     @Test fun deleteLastTaskCreatesFocusTask() {
         val s = store()
-        s.dispatch(DeleteTask(s.task.id))
+        s.deleteTask(s.task.id)
         assertEquals("Focus", s.task.title)
         assertEquals(1, s.state.value.tasks.tasks.size)
     }
@@ -79,7 +81,7 @@ class ReducerTest {
     @Test fun nextTaskCycles() {
         val s = store()
         val first = s.task.id
-        s.dispatch(NewTask)
+        s.newTask()
         val second = s.task.id
         s.dispatch(NextTask)
         assertEquals(first, s.task.id)
@@ -90,7 +92,7 @@ class ReducerTest {
     @Test fun exportImportRoundTrip() {
         val s = store()
         s.dispatch(UpdateTaskTitle("Hello"))
-        s.dispatch(NewTodo())
+        s.newTodo()
         val json = exportTask(s.task, "2026-01-01T00:00:00Z")
         assertEquals(s.task, importTask(json))
     }

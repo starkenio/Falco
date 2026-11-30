@@ -1,28 +1,35 @@
 import org.jetbrains.compose.desktop.application.dsl.TargetFormat
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
-    kotlin("multiplatform") version "2.1.0"
-    kotlin("plugin.serialization") version "2.1.0"
-    kotlin("plugin.compose") version "2.1.0"
-    id("org.jetbrains.compose") version "1.7.3"
+    kotlin("multiplatform") version "2.4.21"
+    kotlin("plugin.serialization") version "2.4.21"
+    kotlin("plugin.compose") version "2.4.21"
+    id("org.jetbrains.compose") version "1.12.2"
 }
 
 group = "app.falco"
 version = "1.0.0"
 
 kotlin {
-    jvm("desktop")
+    jvmToolchain(21)
+
+    jvm("desktop") {
+        compilerOptions {
+            jvmTarget.set(JvmTarget.JVM_21)
+        }
+    }
 
     sourceSets {
-        val desktopMain by getting
+        val desktopMain = getByName("desktopMain")
 
         commonMain.dependencies {
-            implementation(compose.runtime)
-            implementation(compose.foundation)
-            implementation(compose.material3)
-            implementation(compose.ui)
-            implementation("com.mohamedrejeb.richeditor:richeditor-compose:1.0.0-rc10")
-            implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.7.3")
+            implementation("org.jetbrains.compose.runtime:runtime:1.12.2")
+            implementation("org.jetbrains.compose.foundation:foundation:1.12.2")
+            implementation("org.jetbrains.compose.material3:material3:1.12.0-alpha03")
+            implementation("org.jetbrains.compose.ui:ui:1.12.2")
+            implementation("com.mohamedrejeb.richeditor:richeditor-compose:1.2.1")
+            implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.13.0")
         }
 
         commonTest.dependencies {
@@ -31,7 +38,7 @@ kotlin {
 
         desktopMain.dependencies {
             implementation(compose.desktop.currentOs)
-            implementation("org.jetbrains.kotlinx:kotlinx-coroutines-swing:1.9.0")
+            implementation("org.jetbrains.kotlinx:kotlinx-coroutines-swing:1.11.0")
             // Global (system wide) keyboard shortcut. Works on Windows, X11 and macOS (not on Wayland).
             implementation("com.github.kwhat:jnativehook:2.2.2")
         }
@@ -40,10 +47,10 @@ kotlin {
 
 compose.desktop {
     application {
-        mainClass = "app.falco.MainKt"
+        mainClass = "app.falco.infrastructure.bootstrap.MainKt"
 
         nativeDistributions {
-            targetFormats(TargetFormat.Msi, TargetFormat.Exe, TargetFormat.Deb, TargetFormat.Rpm, TargetFormat.Dmg)
+            targetFormats(TargetFormat.Msi, TargetFormat.Exe, TargetFormat.Deb, TargetFormat.Rpm)
             packageName = "Falco"
             packageVersion = "1.0.0"
             description = "Menu/tray app that helps you focus on a single task"

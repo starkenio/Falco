@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="210"
+   height="297"
+   viewBox="0 0 210 297"
+   version="1.1"
+   id="svg1"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs1" />
+  <g
+     id="layer1">
+    <rect
+       style="fill:#41b2c4;fill-opacity:1;stroke-width:0.280675"
+       id="rect"
+       width="140"
+       height="140"
+       x="-248.78397"
+       y="-41.858601"
+       transform="matrix(-0.71577894,-0.69832693,-0.69832693,0.71577894,0,0)" />
+    <text
+       xml:space="preserve"
+       style="font-size:133.345px;text-align:center;writing-mode:lr-tb;direction:ltr;text-anchor:middle;fill:#ffffff;fill-opacity:1;stroke-width:0.285741"
+       x="99.351608"
+       y="207.47084"
+       id="text"
+       transform="scale(1.079966,0.92595508)"><tspan
+         id="tspan3"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:133.345px;font-family:'Leelawadee UI';-inkscape-font-specification:'Leelawadee UI';stroke-width:0.285741"
+         x="99.351608"
+         y="207.47084">F</tspan></text>
+  </g>
+</svg>

@@ -7,7 +7,7 @@
 
 ## Run / build
 
-Requires JDK 17+ and a Gradle that can run the wrapper (open the folder in IntelliJ IDEA, or run `gradle wrapper` once).
+Requires JDK 21 or later and a Gradle that can run the wrapper (open the folder in IntelliJ IDEA, or run `gradle wrapper` once).
 
 ```
 ./gradlew run                  # start
@@ -15,16 +15,16 @@ Requires JDK 17+ and a Gradle that can run the wrapper (open the folder in Intel
 ./gradlew packageDistributionForCurrentOS   # .msi/.exe on Windows, .deb/.rpm on Linux
 ```
 
-GitHub Actions runs `desktopTest` on Linux, Windows, and macOS for each push and pull request. After all three test runs pass, it builds the Windows `.exe` and `.msi`, Linux `.deb` and `.rpm`, and macOS `.dmg` installers. Download them from the workflow run's **Artifacts** section.
+GitHub Actions runs `desktopTest` on Linux and Windows for each push and pull request. After both test runs pass, it builds the Windows `.exe` and `.msi` and Linux `.deb` and `.rpm` packages. Download them from the workflow run's **Artifacts** section.
 
-To publish a GitHub Release with all five installers attached, push a version tag such as `v1.0.0` after setting the matching version in `build.gradle.kts`:
+To publish a GitHub Release with all four packages attached, push a version tag such as `v1.0.0` after setting the matching version in `build.gradle.kts`:
 
 ```
 git tag v1.0.0
 git push origin v1.0.0
 ```
 
-The release is published automatically only after the Linux, Windows, and macOS tests and all three packaging jobs succeed. The macOS `.dmg` is not signed or notarized, so macOS may show a security warning when opening it.
+The release is published automatically only after the Linux and Windows tests and packaging jobs succeed.
 
 ## Mapping from the original
 
@@ -39,7 +39,7 @@ The release is published automatically only after the Linux, Windows, and macOS 
 | drop files => bookmarks                      | `fileDropTarget` (`DesktopActuals.kt`)                        |
 | menu bar icon / window                       | `Tray` + undecorated window sized to the usable screen height (excluding the taskbar/panel) |
 | global shortcut (Electron)                   | `GlobalHotkey.kt` (JNativeHook), default Ctrl+Shift+F, editable in Shortcuts |
-| `Cmd` shortcuts                              | `Ctrl` on Windows/Linux, `Cmd` on macOS                       |
+| `Cmd` shortcuts                              | `Ctrl` on Windows/Linux                                       |
 
 ## Notes
 

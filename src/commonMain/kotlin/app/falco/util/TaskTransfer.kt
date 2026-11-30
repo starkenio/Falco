@@ -1,6 +1,6 @@
 package app.falco.util
 
-import app.falco.model.Task
+import app.falco.domain.model.Task
 
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.encodeToString
@@ -21,9 +21,6 @@ val AppJson = Json {
 
 const val EXPORT_VERSION = 3
 
-@Serializable
-private data class ExportFile(val version: Int, val date: String, val task: Task)
-
 /** Same file format as the original app ("Save As..."), so files are interchangeable. */
 fun exportTask(task: Task, dateIso: String): String =
     AppJson.encodeToString(ExportFile(EXPORT_VERSION, dateIso, task))
@@ -43,5 +40,9 @@ fun importTask(json: String): Task? = runCatching {
     } ?: return null
 
     val task = AppJson.decodeFromJsonElement<Task>(element)
-    if (version == 1 || version == 2) task.copy(id = generateId("task")) else task
+    task.copy(
+        id = if (version == 1 || version == 2 || task.id.isEmpty()) generateUuidV7() else task.id,
+        todos = task.todos.map { if (it.id.isEmpty()) it.copy(id = generateUuidV7()) else it },
+        bookmarks = task.bookmarks.map { if (it.id.isEmpty()) it.copy(id = generateUuidV7()) else it },
+    )
 }.getOrNull()
